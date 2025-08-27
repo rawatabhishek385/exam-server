@@ -8,6 +8,7 @@ import { ExamUI } from '@/components/exam/ExamUI';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Check, PartyPopper } from 'lucide-react';
+import Link from 'next/link';
 
 type ExamState = 'instructions' | 'in-progress' | 'review' | 'submitted' | 'time-up';
 
@@ -73,7 +74,12 @@ export default function ExamPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p>Your answers have been recorded. Thank you for participating.</p>
-              <Button onClick={resetExam}>Take Another Mock Exam</Button>
+              <div className="flex flex-col gap-2">
+                <Button asChild>
+                    <Link href="/results">View Results</Link>
+                </Button>
+                <Button onClick={resetExam} variant="outline">Take Another Mock Exam</Button>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -91,7 +97,12 @@ export default function ExamPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p>The exam time has ended. Your answers have been automatically submitted.</p>
-              <Button onClick={resetExam} variant="outline">Try Again</Button>
+               <div className="flex flex-col gap-2">
+                 <Button asChild>
+                    <Link href="/results">View Results</Link>
+                 </Button>
+                <Button onClick={resetExam} variant="outline">Try Again</Button>
+               </div>
             </CardContent>
           </Card>
         </div>
